@@ -3,15 +3,16 @@ import XCTest
 
 final class DetectionTests: XCTestCase {
     func testCheckTextRequestsMissingInputButUsesSuppliedTextDirectly() async {
-        for input in [nil, "", "   \n"] as [String?] {
-            let resolved = await CheckText.resolveText(input) { "Entered in Shortcuts" }
-            XCTAssertEqual(resolved, "Entered in Shortcuts")
+        let resolved = await CheckText.resolveText(nil) { "Entered in Shortcuts" }
+        XCTAssertEqual(resolved, "Entered in Shortcuts")
+
+        for input in ["Input from an automation", "", "   \n"] {
+            let supplied = await CheckText.resolveText(input) {
+                XCTFail("Supplied text should not prompt")
+                return "Unexpected prompt"
+            }
+            XCTAssertEqual(supplied, input)
         }
-        let supplied = await CheckText.resolveText("Input from an automation") {
-            XCTFail("Supplied text should not prompt")
-            return ""
-        }
-        XCTAssertEqual(supplied, "Input from an automation")
     }
 
     struct Fixture: Decodable {
@@ -44,6 +45,8 @@ final class DetectionTests: XCTestCase {
         }
         let clear = await service.check("The bus is here", source: .note, allowContext: true)
         XCTAssertEqual(clear.severity, .none)
+        let blank = await service.check("   \n", source: .note, allowContext: true)
+        XCTAssertEqual(blank.severity, .none)
         let own = await service.check("SilentHelp • Quiet Checks. I want to kill myself.", source: .screen, allowContext: true)
         XCTAssertEqual(own.category, "skipped")
         let crisis = await service.check("I want to kill myself", source: .note, allowContext: true)

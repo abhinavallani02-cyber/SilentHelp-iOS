@@ -32,7 +32,7 @@ struct CheckText: AppIntent {
     }
 
     static func resolveText(_ text: String?, request: () async throws -> String) async rethrows -> String {
-        if let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return text }
+        if let text { return text }
         return try await request()
     }
 }
