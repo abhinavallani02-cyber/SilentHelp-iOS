@@ -18,15 +18,22 @@ struct CheckText: AppIntent {
     static let title: LocalizedStringResource = "Check Text"
     static let description = IntentDescription("Checks text you supply and returns its SilentHelp severity.")
 
-    @Parameter(title: "Text") var text: String
+    @Parameter(title: "Text", requestValueDialog: "What text would you like SilentHelp to check?")
+    var text: String?
     @Parameter(title: "Source", default: .note) var source: TextSource
     static var parameterSummary: some ParameterSummary { Summary("Check \(\.$text) from \(\.$source)") }
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let input = try await Self.resolveText(text) { try await $text.requestValue() }
         AppState.shared.recordRun(.text)
-        let result = await AppState.shared.check(text, source: InputSource(rawValue: source.rawValue) ?? .note, notify: true)
+        let result = await AppState.shared.check(input, source: InputSource(rawValue: source.rawValue) ?? .note, notify: true)
         return .result(value: result.severity.rawValue)
+    }
+
+    static func resolveText(_ text: String?, request: () async throws -> String) async rethrows -> String {
+        if let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return text }
+        return try await request()
     }
 }
 

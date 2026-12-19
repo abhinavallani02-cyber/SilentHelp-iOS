@@ -2,6 +2,18 @@ import XCTest
 @testable import SilentHelp
 
 final class DetectionTests: XCTestCase {
+    func testCheckTextRequestsMissingInputButUsesSuppliedTextDirectly() async {
+        for input in [nil, "", "   \n"] as [String?] {
+            let resolved = await CheckText.resolveText(input) { "Entered in Shortcuts" }
+            XCTAssertEqual(resolved, "Entered in Shortcuts")
+        }
+        let supplied = await CheckText.resolveText("Input from an automation") {
+            XCTFail("Supplied text should not prompt")
+            return ""
+        }
+        XCTAssertEqual(supplied, "Input from an automation")
+    }
+
     struct Fixture: Decodable {
         let text: String
         let level, keywordLevel: Int
