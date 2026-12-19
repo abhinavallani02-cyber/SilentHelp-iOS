@@ -1,0 +1,56 @@
+name: iOS
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select an iPhone simulator
+        run: |
+          xcodebuild -version
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          phones = [d for runtime, ds in reversed(list(devices.items())) if ".iOS-" in runtime
+                    for d in ds if d["name"].startswith("iPhone") and d["isAvailable"]]
+          if not phones:
+              sys.exit("No iPhone simulator is installed")
+          print(phones[0]["udid"])
+          ')
+          echo "SIMULATOR_ID=$device" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$device" -b
+      - name: Build and test
+        run: |
+          xcodebuild -project SilentHelp.xcodeproj -scheme SilentHelp \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -derivedDataPath DerivedData -parallel-testing-enabled NO \
+            -resultBundlePath SilentHelp.xcresult CODE_SIGNING_ALLOWED=NO test
+      - name: Package simulator app
+        run: |
+          xcodebuild -project SilentHelp.xcodeproj -scheme SilentHelp \
+            -destination 'generic/platform=iOS Simulator' -configuration Release \
+            -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO ARCHS='arm64 x86_64' build
+          ditto -c -k --sequesterRsrc --keepParent \
+            DerivedData/Build/Products/Release-iphonesimulator/SilentHelp.app SilentHelp-Simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SilentHelp-iOS-Simulator
+          path: SilentHelp-Simulator.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SilentHelp-Test-Results
+          path: SilentHelp.xcresult
+          if-no-files-found: ignore

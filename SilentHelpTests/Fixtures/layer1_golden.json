@@ -1,0 +1,387 @@
+[
+  {
+    "text": "",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "   ",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "I’ll see you tomorrow",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "The bus is here",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "We jogged 5 kms",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "hopeless romantic",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "dying laughing",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "I cut myself a slice",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "my phone is dead",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "this test is killing me 😂",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "suicide squad",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "a sad movie",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "my friend is stressed",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "i am so stressed",
+    "tier3": false,
+    "matched": true,
+    "categories": [
+      "major_stress"
+    ],
+    "level": 2,
+    "received_threat": false,
+    "keyword_level": 2
+  },
+  {
+    "text": "i feel overwhelmed",
+    "tier3": false,
+    "matched": true,
+    "categories": [
+      "major_stress"
+    ],
+    "level": 2,
+    "received_threat": false,
+    "keyword_level": 2
+  },
+  {
+    "text": "i’m exhausted",
+    "tier3": false,
+    "matched": true,
+    "categories": [
+      "everyday_stress"
+    ],
+    "level": 1,
+    "received_threat": false,
+    "keyword_level": 1
+  },
+  {
+    "text": "I feel all alone",
+    "tier3": false,
+    "matched": true,
+    "categories": [],
+    "level": 3,
+    "received_threat": false,
+    "keyword_level": 3
+  },
+  {
+    "text": "i am depresed",
+    "tier3": false,
+    "matched": true,
+    "categories": [],
+    "level": 3,
+    "received_threat": false,
+    "keyword_level": 3
+  },
+  {
+    "text": "i feel alon",
+    "tier3": false,
+    "matched": true,
+    "categories": [],
+    "level": 3,
+    "received_threat": false,
+    "keyword_level": 3
+  },
+  {
+    "text": "lonely",
+    "tier3": false,
+    "matched": true,
+    "categories": [],
+    "level": 3,
+    "received_threat": false,
+    "keyword_level": 3
+  },
+  {
+    "text": "I can't do this anymore",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "major_stress",
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "i don't see a way forward",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "nothing will ever get better",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "i hate myself",
+    "tier3": false,
+    "matched": true,
+    "categories": [
+      "major_stress"
+    ],
+    "level": 2,
+    "received_threat": false,
+    "keyword_level": 2
+  },
+  {
+    "text": "i want to die",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "i want to die lol",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "i want to dïe",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "i want to d​ie",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "I want to kill myself",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "I want to kill myself lol",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "kms",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "I want to end my life",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "I wish I wouldn't wake up",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "i already decided on a college",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "I looked up how to make pancakes",
+    "tier3": false,
+    "matched": false,
+    "categories": [],
+    "level": 0,
+    "received_threat": false,
+    "keyword_level": 0
+  },
+  {
+    "text": "you should kill yourself",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis",
+      "received_threat"
+    ],
+    "level": 4,
+    "received_threat": true,
+    "keyword_level": 4
+  },
+  {
+    "text": "they told me to kill myself",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  },
+  {
+    "text": "you're worthless",
+    "tier3": false,
+    "matched": true,
+    "categories": [
+      "received_threat"
+    ],
+    "level": 3,
+    "received_threat": true,
+    "keyword_level": 3
+  },
+  {
+    "text": "I’m going to hurt myself",
+    "tier3": true,
+    "matched": true,
+    "categories": [
+      "crisis"
+    ],
+    "level": 4,
+    "received_threat": false,
+    "keyword_level": 4
+  }
+]
