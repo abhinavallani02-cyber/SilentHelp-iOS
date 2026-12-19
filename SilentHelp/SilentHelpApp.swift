@@ -244,6 +244,7 @@ private struct CrisisView: View {
             }
         }
         .navigationTitle(friend ? "Help a Friend" : "Crisis support")
+        .navigationBarTitleDisplayMode(.inline)
         .quietMarker()
         .sheet(item: $draftComposer) { DraftComposer(draft: $0) }
     }
